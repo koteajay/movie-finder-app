@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineSearch - Discover Your Next Favorite Movie</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+    
+<body>
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="button is-small is-rounded is-light">
+        🌙
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero is-fullheight-with-navbar hero-gradient">
+        <div class="hero-body">
+            <div class="container has-text-centered">
+                <!-- Logo/Brand -->
+                <div class="brand-logo mb-5">
+                    <h1 class="title is-1 has-text-weight-bold brand-title">
+                        🎬 CineSearch
+                    </h1>
+                    <p class="subtitle is-4 brand-subtitle">
+                        Discover your next favorite movie in seconds
+                    </p>
+                </div>
+
+                <!-- Search Form -->
+                <form id="form" class="search-hero">
+                    <div class="field has-addons has-addons-centered search-container">
+                        <div class="control is-expanded search-input-container">
+                            <input
+                                class="input is-large is-rounded search-input"
+                                type="text"
+                                id="text"
+                                placeholder="Search for any movie..."
+                            />
+                        </div>
+                        <div class="control">
+                            <button
+                                class="button is-large is-rounded is-primary search-btn"
+                                type="submit"
+                            >
+                                <span class="icon">
+                                    <span>🔍</span>
+                                </span>
+                                <span>Search</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Quick Action Buttons -->
+                <div class="quick-actions mt-6">
+                    <div class="buttons is-centered">
+                        <button id="random-btn" class="button is-info is-rounded action-btn">
+                            <span class="icon">
+                                <span>🎲</span>
+                            </span>
+                            <span>Random Movies</span>
+                        </button>
+                        <button id="trending-btn" class="button is-warning is-rounded action-btn">
+                            <span class="icon">
+                                <span>🔥</span>
+                            </span>
+                            <span>Trending Now</span>
+                        </button>
+                        <button id="top-rated-btn" class="button is-success is-rounded action-btn">
+                            <span class="icon">
+                                <span>⭐</span>
+                            </span>
+                            <span>Top Rated</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="features mt-6">
+                    <div class="columns is-centered">
+                        <div class="column is-narrow">
+                            <div class="feature-item">
+                                <span class="feature-icon">🎯</span>
+                                <p class="feature-text">Instant Search</p>
+                            </div>
+                        </div>
+                        <div class="column is-narrow">
+                            <div class="feature-item">
+                                <span class="feature-icon">📱</span>
+                                <p class="feature-text">Streaming Info</p>
+                            </div>
+                        </div>
+                        <div class="column is-narrow">
+                            <div class="feature-item">
+                                <span class="feature-icon">🌟</span>
+                                <p class="feature-text">Ratings & Reviews</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scroll indicator -->
+                <div class="scroll-indicator mt-6">
+                    <span class="scroll-text">Explore movies below</span>
+                    <div class="scroll-arrow">⬇</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="section results-section" id="results-section" style="display: none;">
+        <div class="container">
+            <div class="has-text-centered mb-6">
+                <h2 class="title is-3 results-title" id="results-title">Search Results</h2>
+            </div>
+            
+            <!-- Loader -->
+            <div id="loader" class="has-text-centered" style="display: none">
+                <div class="loading-spinner"></div>
+                <p class="mt-3">Finding awesome movies...</p>
+            </div>
+            
+            <!-- Results Container -->
+            <div id="results" class="results-grid"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer app-footer">
+        <div class="content has-text-centered">
+            <p class="footer-text">
+                Made with ❤️ using <strong>TMDB API</strong>
+            </p>
+            <p class="footer-subtext">
+                Discover, explore, and enjoy movies from around the world
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
